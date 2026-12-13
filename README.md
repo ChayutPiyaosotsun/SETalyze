@@ -1,48 +1,31 @@
-# SETalyze
+# 📈 SETalyze
 
-## Overview
-SETalyze is a project aimed at predicting daily stock prices for Thailand's SET50 index using a combination of news, fundamental, and technical data. By employing advanced machine learning, SETalyze can make precise time series predictions, benefiting both traders and investors.
+Forecasts the next 7 daily closing prices for stocks in Thailand's SET50 index, using technical indicators, fundamentals and news features.
 
-## Objective
-- Accuracy: Ensure high accuracy in predicting daily stock prices for trading and investment decisions.
-- Directional Insight: Ascertain the probable directional movement (rise or fall) of a stock price.
+## How it works
 
-## Scope
-- Focuses on predicting the stock's closing prices.
-- Restricted to the SET50 index of the Thai stock market.
+1. **Price and fundamental data**: one CSV per stock (OHLC, volume, P/E, P/BV, EPS, F-Score, EMA 25/50/200, MACD, RSI).
+2. **News features**: per-date topic columns; values from non-trading days are added to the previous trading day.
+3. **Model**: [Darts](https://github.com/unit8co/darts) `TransformerModel` (3-step input, 7-step output, 15 epochs) with the features above as past covariates.
+4. **Output**: rolling forecasts over the last 60 trading days plus the days ahead, written to `result/Prediction.csv`.
 
-## Getting Started
+## Run
 
-### Prerequisites
-- Python 3.x
-- Pandas
-- Darts
-- Scikit-learn
-- Os
-- Numpy
-
-You can install the required packages using pip:
-
-```
-pip install pandas darts scikit-learn os numpy
+```bash
+pip install darts torch pandas numpy scikit-learn
+python src/prediction.py   # run from the repository root
 ```
 
-### Execution
-To run SETalyze:
+Written in 2023: newer Darts or pandas releases may need code changes. The date formatting (`%-d`) works on Linux and macOS, not Windows.
+
+## Project layout
 
 ```
-python prediction.py
+data/     stock and news datasets
+src/      prediction.py
+result/   Prediction.csv
 ```
 
-Upon successful execution, predictions will be organized and stored in the result/ directory as Prediction.csv.
+## Limitations
 
-## Methodology
-1. **Data Preprocessing**:
-   The system meticulously cleans the data, ensuring all irrelevant or incomplete data points are excluded. Subsequently, it scales the dataset and identifies key components to be retained for analysis.
-
-2. **Machine Learning**:
-   SETalyze harnesses the power of the BlockRNNModel from the Darts library to deliver accurate time series predictions.
-
-3. **Post-Processing & Output**:
-   After the prediction phase, SETalyze structures the outputs, ensuring they're intuitive and ready for any subsequent financial analyses. The results are then saved in a well-formatted CSV file.
-
+No backtest metrics are reported yet. This is a learning project, not investment advice.
